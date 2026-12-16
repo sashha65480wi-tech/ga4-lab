@@ -19,13 +19,13 @@ if (programCta) {
     // Показываем программу
     document.querySelector('#program-preview').hidden = false;
 
-    // Отправляем событие в Google Analytics 4
-    if (typeof gtag === 'function') {
-      gtag('event', 'cta_click', {
-        button_name: 'program',
-        page_section: 'hero'
-      });
-    }
+    // Передаем событие в Google Tag Manager через dataLayer
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'cta_click',
+      button_name: 'program',
+      page_section: 'hero'
+    });
   });
 }
 
