@@ -8,6 +8,28 @@ if (form) {
     document.querySelector('#form-status').textContent =
       'Готово! Учебная форма проверена. Данные никуда не отправлены.';
     form.reset();
+'use strict';
+
+// Кнопка просмотра программы
+const programCta = document.querySelector('#program-cta');
+
+if (programCta) {
+  programCta.addEventListener('click', () => {
+
+    // Показываем программу
+    document.querySelector('#program-preview').hidden = false;
+
+    // Отправляем событие в Google Analytics 4
+    if (typeof gtag === 'function') {
+      gtag('event', 'cta_click', {
+        button_name: 'program',
+        page_section: 'hero'
+      });
+    }
+
+  });
+}
+
   });
 }
 
