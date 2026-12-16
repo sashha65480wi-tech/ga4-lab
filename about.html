@@ -7,9 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    const debugMode = new URLSearchParams(window.location.search).has('ga_debug');
+    const debugParams = new URLSearchParams(window.location.search);
+    const debugMode = debugParams.has('ga_debug') || debugParams.has('gtm_debug') || sessionStorage.getItem('ga_debug') === '1';
     if (debugMode) sessionStorage.setItem('ga_debug', '1');
-    gtag('config', 'G-40L4ZGWRZZ', { debug_mode: debugMode || sessionStorage.getItem('ga_debug') === '1' });
+    gtag('config', 'G-40L4ZGWRZZ', { debug_mode: debugMode });
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
