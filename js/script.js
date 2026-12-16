@@ -8,14 +8,14 @@ if (form) {
     document.querySelector('#form-status').textContent =
       'Готово! Учебная форма проверена. Данные никуда не отправлены.';
     form.reset();
-'use strict';
+  });
+}
 
 // Кнопка просмотра программы
 const programCta = document.querySelector('#program-cta');
 
 if (programCta) {
   programCta.addEventListener('click', () => {
-
     // Показываем программу
     document.querySelector('#program-preview').hidden = false;
 
@@ -26,10 +26,6 @@ if (programCta) {
         page_section: 'hero'
       });
     }
-
-  });
-}
-
   });
 }
 
