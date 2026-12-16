@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="ru">
-  <!-- Google tag (gtag.js) -->
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PCJ7FVM3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-40L4ZGWRZZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    const debugMode = new URLSearchParams(window.location.search).has('ga_debug');
+    if (debugMode) sessionStorage.setItem('ga_debug', '1');
+    gtag('config', 'G-40L4ZGWRZZ', { debug_mode: debugMode || sessionStorage.getItem('ga_debug') === '1' });
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Учебная лаборатория веб-аналитики: страницы, переходы и события.">
